@@ -1,0 +1,71 @@
+# THE LAST MAGE – STORY BIBLE
+
+## MAIN STORY
+
+The world was once protected by the Heart of Eternity, the source of all magic.
+
+Five guardians protected the Heart. However, the last king, Nox, attempted to use it to create an eternal world where nobody would ever die.
+
+The Heart shattered during the final battle.
+
+The five guardians became corrupted rulers, and the kingdom collapsed.
+
+Aether, the last surviving mage, awakens centuries later without remembering his past.
+
+His mission is to defeat the five corrupted guardians and collect the fragments of the Heart.
+
+However, each defeated boss reveals a tragic memory.
+
+Eventually, Aether discovers that he was once Nox's closest friend and the original creator of the Heart.
+
+## CHAPTERS AND BOSSES
+
+Chapter 1: THE FALLEN KINGDOM
+Boss: ARTHAS – The Fallen Knight.
+Theme: Sacrifice.
+Reward: Fireball.
+Memory: He sacrificed his family to protect the kingdom.
+
+Chapter 2: THE FORGOTTEN FOREST
+Boss: SYLVA – The Forest Goddess.
+Theme: Nature and hatred.
+Reward: Ice Arrow.
+Memory: She sacrificed her humanity to protect the forest.
+
+Chapter 3: THE ASHEN CITY
+Boss: IGNAR – The Fire God.
+Theme: Betrayal.
+Reward: Thunder.
+Memory: He was betrayed by the king after refusing to create weapons of mass destruction.
+
+Chapter 4: THE FROZEN ARCHIVE
+Boss: VELERIA – The Ice Queen.
+Theme: Truth and obsession.
+Reward: Magical Shield.
+Memory: She discovered the secret of the Heart and froze the library to protect the truth.
+
+Chapter 5: THE THRONE OF NOTHINGNESS
+Boss: NOX – The Eternal King.
+Theme: Love, loss and immortality.
+Reward: Final Heart Fragment.
+Memory: Nox wanted to resurrect his deceased wife. Aether was his closest friend and helped create the Heart.
+
+## ENDINGS
+
+Ending 1: THE NEW DAWN.
+Aether destroys the Heart and frees every trapped soul.
+
+Ending 2: THE ETERNAL KINGDOM.
+Aether restores the Heart and risks becoming the next Nox.
+
+## STORYTELLING RULES
+
+- Every boss must have a meaningful past.
+- Every boss must have a unique motivation.
+- Never portray bosses as evil without a reason.
+- Every boss defeat must trigger a playable or cinematic flashback.
+- Every chapter must reveal a new part of the central mystery.
+- Keep character designs and story details consistent.
+- Use Vietnamese dialogue in the game.
+- Use cinematic pixel art scenes and character portraits.
+- Preserve the two possible endings.

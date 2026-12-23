@@ -1,0 +1,182 @@
+========================================================================
+              THE LAST MAGE – PHÁP SƯ CUỐI CÙNG
+       HƯỚNG DẪN CÀI ĐẶT & ĐIỀU KHIỂN BẰNG BÀN TAY 21 ĐIỂM ẢNH
+========================================================================
+
+1. YÊU CẦU & CÀI ĐẶT
+------------------------------------------------------------------------
+- Python 3.10 trở lên (đã kiểm thử trên Python 3.11)
+- Webcam (nếu không có webcam vẫn chơi được bằng Chuột + Bàn phím)
+- File model 21 điểm ảnh: hand_landmarker.task
+
+Bước 1: Đặt file model hand_landmarker.task vào 1 trong các vị trí sau:
+  - F:\Nguyen_Lo\hand_landmarker.task   (khuyến nghị)
+  - F:\Nguyen_Lo\models\hand_landmarker.task
+  - Hoặc truyền đường dẫn bất kỳ khi chạy bằng cờ --model
+
+Bước 2: Cài đặt thư viện cần thiết (mở PowerShell tại F:\Nguyen_Lo):
+  pip install -r requirements.txt
+
+  (Gồm: pygame, opencv-python, mediapipe, numpy)
+
+
+2. CÁCH CHẠY GAME
+------------------------------------------------------------------------
+- Chạy game (camera luôn tự động bật và hiển thị trên mọi màn hình):
+    python main.py
+
+- Chỉ định đường dẫn file hand_landmarker.task ở nơi khác:
+    python main.py --model "D:\duong_dan\hand_landmarker.task"
+
+- Chọn camera khác (nếu máy có nhiều webcam, ví dụ camera số 1):
+    python main.py --camera 1
+
+- Tắt âm thanh:
+    python main.py --mute
+
+
+3. ĐIỀU KHIỂN BẰNG BÀN TAY 21 ĐIỂM ẢNH (hand_landmarker.task)
+------------------------------------------------------------------------
+Game hỗ trợ linh hoạt cả 2 chế độ tự động:
+  * 1 TAY: Tâm lòng bàn tay điều khiển Aether di chuyển, đồng thời hình
+           dáng ngón tay kích hoạt phép thuật.
+  * 2 TAY: Tay bên TRÁI điều khiển di chuyển Aether; tay bên PHẢI dùng
+           cử chỉ để tung phép thuật.
+
+Bảng cử chỉ 21 điểm ảnh -> Phép thuật & Thao tác:
+
+  [1] Di chuyển lòng bàn tay (One-Euro Filter mượt + không rung)
+      -> Di chuyển Aether né đòn chính xác. VẨY TAY NHANH để tự Lướt Né
+         (Blink Dash) kèm thời gian bất tử ngắn!
+      -> Mọi kỹ năng đều TỰ ĐỘNG AIM (khóa mục tiêu + dẫn đường) vào
+         Quái phụ áp sát hoặc Trùm!
+
+  CƠ CHẾ CHIẾN ĐẤU NÂNG CAO (CHIỀU SÂU & ĐỘ KHÓ CAO):
+  * Quái phụ mỗi chương: Trùm triệu hồi quái phụ áp sát; hạ quái có tỷ lệ
+    rơi bình hồi HP / Mana và tích nhanh thanh Cộng Hưởng!
+  * Phản ứng Nguyên tố:
+      - Băng + Lửa  = TAN CHẢY (+50% sát thương & nổ diện rộng)
+      - Băng + Sét  = SIÊU DẪN (+45% sát thương & lan sét lên mọi quái)
+      - Lửa  + Sét  = QUÁ TẢI  (+45% sát thương & phá giáp mạnh)
+  * Thanh Định Lực / Phá Giáp: Phản đòn bằng Khiên hoặc kích hoạt Phản ứng
+    Nguyên tố để PHÁ GIÁP Trùm (choáng 2.6 giây, nhận +35% sát thương!).
+  * Combo & Thức Tỉnh Ma Lực: Đánh trúng liên tục đầy 100% Cộng Hưởng sẽ
+    kích hoạt Thức Tỉnh (+30% sát thương, hồi chiêu nhanh & đầy Mana).
+  * 3 Giai đoạn Trùm & Biến Hóa Hình Dạng II:
+      - 100–70% HP : Giai đoạn I — Đánh thường.
+      - 70–30% HP  : Giai đoạn II — Tăng tốc & mở kỹ năng mới + quái phụ.
+      - Dưới 50% HP: BIẾN HÓA HÌNH DẠNG II (cột sáng tụ lực, âm thanh biến
+                     hình, phóng đại + đổi ngoại hình & 4 cổ ngữ bay quanh!).
+      - 30–0% HP   : Giai đoạn III — Tung CHIÊU TỐI THƯỢNG (Ultimate) buộc
+                     người chơi dùng Khiên Ma Pháp hoặc Lướt Né để hóa giải!
+  * Hệ thống Nâng Cấp Phép bằng Viên Ma Thạch (nhấn phím B vào Phòng Bí Mật):
+      - Fireball  : Nổ tung thành 5 cầu lửa con tự động aim!
+      - Ice Arrow : Đóng băng cứng Quái phụ (2.2s) & làm chậm Trùm 55%!
+      - Thunder   : Sét giáng kép & lan hồ quang lên TẤT CẢ Quái phụ!
+      - Shield    : Chặn đòn & bắn ngược 2 tia phản chấn tự động aim!
+  * Phán Quyết Sau Khi Hạ Mỗi Ma Chủ:
+      - [1] GIẢI THOÁT LINH HỒN (+15 HP tối đa, +15% hồi Mana, mở Kết Cục Chân Thực)
+      - [2] HẤP THỤ SỨC MẠNH (+18% sát thương vĩnh viễn, +15% Cộng hưởng, dẫn tới Kết Cục Hắc Ám)
+  * Bí Mật & Nhiệm Vụ Phụ (Căn Phòng Bí Mật — phím B):
+      - Nhặt 5 Mảnh Ký Ức vàng xuất hiện trong trận để ghép Quá Khứ Thật Của Nox.
+      - Thu thập 4 Cổ Vật cộng chỉ số vĩnh viễn.
+      - Thu đủ >= 2 Mảnh Ký Ức mở PHÉP THUẬT ẨN: TINH VÂN HƯ VÔ (4 Ngón Tay / Phím 6)!
+
+  [2] 1 NGÓN (Chỉ ngón trỏ)
+      -> Phép: TIA MA PHÁP (Arcane Bolt)
+      -> Mở khóa: Có sẵn từ Chương 1.
+      -> Tác dụng: Bắn nhanh, tiêu hao ít Mana.
+
+  [3] NẮM ĐẤM (0 ngón giơ lên)
+      -> Phép: CẦU LỬA (Fireball)
+      -> Mở khóa: Sau khi đánh bại ARTHAS (Chương 1).
+      -> Tác dụng: Nổ lớn gây sát thương cao và thiêu rụi đạn nhỏ của trùm.
+
+  [4] 2 NGÓN (Chữ V — Ngón trỏ + Ngón giữa)
+      -> Phép: MŨI TÊN BĂNG (Ice Arrow)
+      -> Mở khóa: Sau khi đánh bại SYLVA (Chương 2).
+      -> Tác dụng: Bắn 3 mũi tên hình quạt, làm chậm trùm và đạn phép.
+
+  [5] 3 NGÓN TAY (Trỏ + Giữa + Áp út)
+      -> Phép: SẤM SÉT (Thunder)
+      -> Mở khóa: Sau khi đánh bại IGNAR (Chương 3).
+      -> Tác dụng: Triệu hồi sét đánh thẳng xuống trùm, sát thương cực đại
+                   và làm choáng nhẹ.
+
+  [6] XÒE BÀN TAY (5 ngón mở)
+      -> Phép: KHIÊN MA PHÁP (Magical Shield)
+      -> Mở khóa: Sau khi đánh bại VELERIA (Chương 4).
+      -> Tác dụng: Dựng khiên pha lê quanh Aether, chặn đòn và PHẢN NGƯỢC
+                   đạn của trùm bay trả lại gây sát thương!
+      -> Lưu ý: Trước khi mở khóa ở Chương 4, xòe tay là tư thế trung lập
+                giúp di chuyển an toàn và hồi Mana nhanh hơn.
+
+  [7] CHỤM NGÓN CÁI + NGÓN TRỎ (Kiểu OK / Pinch)
+      -> Tác dụng: Bấm nút Menu, qua lời thoại, xác nhận chọn Kết cục.
+      -> Ngoài ra, ở Menu / Chọn Kết cục chỉ cần giữ con trỏ tay lên nút
+         khoảng 0.8 giây là nút cũng tự kích hoạt.
+
+MẸO: Hãy vào mục "PHÒNG THỬ CỬ CHỈ 21 ĐIỂM" ngay tại Menu chính để kiểm
+     tra webcam và luyện thử cả 6 cử chỉ trước khi vào trận!
+
+
+4. ĐIỀU KHIỂN DỰ PHÒNG (CHUỘT & BÀN PHÍM)
+------------------------------------------------------------------------
+- Di chuyển Aether   : W / A / S / D hoặc các phím Mũi tên (nhấn Shift để Lướt né)
+- Tia Ma Pháp        : Chuột trái hoặc phím 1
+- Cầu Lửa            : Chuột phải hoặc phím 2
+- Mũi Tên Băng       : Phím 3
+- Sấm Sét            : Phím 4
+- Khiên Ma Pháp      : Giữ phím Space hoặc phím 5
+- Menu ẩn mở skill   : Nhấn phím H ở bất kỳ màn hình nào (1-5: bật/tắt skill, A: mở tất cả, F: đầy HP/MP, G: vô hạn Mana)
+- Qua hội thoại      : Space / Enter / Click chuột trái
+- Tạm dừng trận đấu  : Phím ESC (R để đấu lại, M để về Menu)
+- Chọn Kết cục nhanh : Phím 1 (Bình Minh Mới) hoặc Phím 2 (Vương Quốc Vĩnh Hằng)
+
+
+5. TIẾN TRÌNH 5 CHƯƠNG, TRÙM & 2 KẾT CỤC
+------------------------------------------------------------------------
+- Chương 1: VƯƠNG QUỐC SỤP ĐỔ (The Fallen Kingdom)
+    Trùm: ARTHAS – Kỵ Sĩ Sa Ngã | Chủ đề: Hy sinh
+    Thưởng: Cầu Lửa (Fireball) + Hồi ức về gia đình ông.
+
+- Chương 2: KHU RỪNG BỊ LÃNG QUÊN (The Forgotten Forest)
+    Trùm: SYLVA – Nữ Thần Rừng Xanh | Chủ đề: Thiên nhiên & thù hận
+    Thưởng: Mũi Tên Băng (Ice Arrow) + Hồi ức hiến dâng nhân tính.
+
+- Chương 3: THÀNH PHỐ TRO TÀN (The Ashen City)
+    Trùm: IGNAR – Thần Lửa | Chủ đề: Phản bội
+    Thưởng: Sấm Sét (Thunder) + Hồi ức bị nhà vua phản bội.
+
+- Chương 4: THƯ VIỆN ĐÓNG BĂNG (The Frozen Archive)
+    Trùm: VELERIA – Nữ Hoàng Băng Giá | Chủ đề: Sự thật & ám ảnh
+    Thưởng: Khiên Ma Pháp (Magical Shield) + Bí mật thân phận của Aether.
+
+- Chương 5: NGAI VÀNG HƯ VÔ (The Throne of Nothingness)
+    Trùm: NOX – Vị Vua Vĩnh Hằng | Chủ đề: Tình yêu, mất mát & bất tử
+    Thưởng: Mảnh Trái Tim Cuối Cùng + Hồi ức về Lyra và tình bạn với Aether.
+
+Sau khi đánh bại Nox và xem hồi ức cuối cùng, bạn sẽ đứng trước 2 lựa chọn:
+  * KẾT CỤC 1 – BÌNH MINH MỚI (The New Dawn):
+      Phá hủy Trái Tim Vĩnh Cửu, giải phóng mọi linh hồn bị giam cầm.
+  * KẾT CỤC 2 – VƯƠNG QUỐC VĨNH HẰNG (The Eternal Kingdom):
+      Khôi phục Trái Tim Vĩnh Cửu và gánh nguy cơ trở thành Nox kế tiếp.
+
+(Sau khi xem xong 1 kết cục, nhấn phím R để quay lại màn hình chọn và
+ xem tiếp kết cục còn lại!)
+
+
+6. XỬ LÝ SỰ CỐ THƯỜNG GẶP
+------------------------------------------------------------------------
+- Game báo "Chưa thấy file hand_landmarker.task":
+    Kiểm tra lại tên file phải đúng là hand_landmarker.task và nằm tại
+    F:\Nguyen_Lo\hand_landmarker.task (hoặc chạy kèm --model <đường_dẫn>).
+
+- Game báo "Không mở được Webcam":
+    Đóng các ứng dụng khác đang chiếm camera (Zoom, Teams, Chrome...)
+    hoặc thử chỉ số camera khác: python main.py --camera 1.
+
+- Nhận diện cử chỉ chưa nhạy:
+    Đảm bảo phòng đủ sáng, đưa bàn tay cách camera khoảng 40–70 cm và
+    thử hiệu chỉnh trong mục "PHÒNG THỬ CỬ CHỈ 21 ĐIỂM".
+========================================================================
